@@ -1,6 +1,7 @@
 public class U2Service {
     public static boolean esRangoValido(double t) {
         // TODO: -20..60
+
         return false;
     }
     public static boolean esCritica(double t) {

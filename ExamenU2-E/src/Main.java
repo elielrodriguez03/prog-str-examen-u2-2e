@@ -4,14 +4,18 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         //declaracion de variables
-        boolean alerta = false;
+        int altas=0;
+        int bajas=0;
+        int normales=0;
+      int validas=0;
 
         while (true) {
             System.out.print("Temperatura (-999 para terminar): ");
             double t = sc.nextDouble();
+
             //Validacion de t == -999 entonces break
 
-            if (!U2Service.esRangoValido(t)) {
+            if (!U2Service.esRangoValido(t, validas)) {
                 System.out.println("Lectura fuera de rango");
                 continue;
             }
@@ -20,12 +24,11 @@ public class Main {
 
             if (U2Service.esCritica(t)) {
                 System.out.println("ALERTA CRÍTICA");
-                alerta = true;
                 break;
             }
 
             String c = U2Service.clasificar(t);
-            if () {bajas++;}//Si c es igual a BAJA, entonces aumentar bajas +1
+            if (c.equals("BAJA")) {bajas++;}//Si c es igual a BAJA, entonces aumentar bajas +1
             else if (c.equals("NORMAL")) normales++;
             else altas++;
         }

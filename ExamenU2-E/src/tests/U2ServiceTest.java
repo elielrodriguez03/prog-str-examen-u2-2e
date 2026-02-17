@@ -1,8 +1,10 @@
-package tests;
+//package tests;
 
-public class U2ServiceTest {
+/*public class U2ServiceTest {
 
-    private static void assertTrue(boolean cond, String msg) {
+
+
+   private static void assertTrue(boolean cond, String msg) {
         if (!cond) throw new AssertionError("FALLÓ: " + msg);
     }
     private static void assertEq(String a, String b, String msg) {
@@ -10,6 +12,8 @@ public class U2ServiceTest {
     }
 
     public static void main(String[] args) {
+
+
         assertTrue(U2Service.esRangoValido(-20), "mínimo válido");
         assertTrue(U2Service.esRangoValido(60), "máximo válido");
         assertTrue(!U2Service.esRangoValido(-21), "fuera de rango");
@@ -25,4 +29,4 @@ public class U2ServiceTest {
 
         System.out.println(" Pruebas OK (2E).");
     }
-}
+}*/

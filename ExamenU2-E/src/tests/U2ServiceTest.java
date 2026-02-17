@@ -1,4 +1,4 @@
-package tests;
+//package tests;
 
 public class U2ServiceTest {
 

@@ -3,39 +3,59 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        //declaracion de variables
-        boolean alerta = false;
+        int lecturasValidas = 0, bajas = 0, normales = 0, altas = 0;
+        boolean alertaCritica = false;
 
         while (true) {
             System.out.print("Temperatura (-999 para terminar): ");
-            double t = sc.nextDouble();
-            //Validacion de t == -999 entonces break
 
+            // Validación de tipo
+            if (!sc.hasNextDouble()) {
+                System.out.println("Entrada inválida");
+                return;
+            }
+            double t = sc.nextDouble();
+
+            // Condición de salida
+            if (t == -999) break;
+
+            // Validación de rango
             if (!U2Service.esRangoValido(t)) {
                 System.out.println("Lectura fuera de rango");
                 continue;
             }
 
-           //Aumetar validas +1
-
+            // Validación crítica
             if (U2Service.esCritica(t)) {
                 System.out.println("ALERTA CRÍTICA");
-                alerta = true;
+                alertaCritica = true;
                 break;
             }
 
-            String c = U2Service.clasificar(t);
-            if () {bajas++;}//Si c es igual a BAJA, entonces aumentar bajas +1
-            else if (c.equals("NORMAL")) normales++;
-            else altas++;
+            // Clasificación
+            lecturasValidas++;
+            String clasificacion = U2Service.clasificar(t);
+            switch (clasificacion) {
+                case "BAJA":
+                    bajas++;
+                    break;
+                case "NORMAL":
+                    normales++;
+                    break;
+                case "ALTA":
+                    altas++;
+                    break;
+            }
         }
 
+        // Resumen final
         System.out.println("=== RESUMEN ===");
-        System.out.println("Lecturas válidas: " + validas);
+        System.out.println("Lecturas válidas: " + lecturasValidas);
         System.out.println("Bajas: " + bajas);
         System.out.println("Normales: " + normales);
         System.out.println("Altas: " + altas);
-        //Notificar si hubo alerta critica
-
+        if (alertaCritica) {
+            System.out.println("Se detectó una alerta crítica.");
+        }
     }
 }

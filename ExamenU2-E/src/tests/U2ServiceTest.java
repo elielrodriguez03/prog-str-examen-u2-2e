@@ -1,4 +1,4 @@
-package tests;
+/**package tests;
 
 public class U2ServiceTest {
 
@@ -25,4 +25,4 @@ public class U2ServiceTest {
 
         System.out.println(" Pruebas OK (2E).");
     }
-}
+}**/

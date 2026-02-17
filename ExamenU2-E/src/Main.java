@@ -5,10 +5,17 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         //declaracion de variables
         boolean alerta = false;
+        int bajas = 0;
+        int altas = 0;
+        int normales = 0;
+        int validas = 0;
 
         while (true) {
-            System.out.print("Temperatura (-999 para terminar): ");
-            double t = sc.nextDouble();
+
+            //System.out.print("Temperatura (-999 para terminar): ");
+            double t = U2Service.validarDouble(sc,"Temperatura (-999 para terminar):");
+
+            if (t == -999) break;
             //Validacion de t == -999 entonces break
 
             if (!U2Service.esRangoValido(t)) {
@@ -25,10 +32,16 @@ public class Main {
             }
 
             String c = U2Service.clasificar(t);
-            if () {bajas++;}//Si c es igual a BAJA, entonces aumentar bajas +1
+
+
+            if (c.equals("BAJA")) {bajas++;}//Si c es igual a BAJA, entonces aumentar bajas +1
             else if (c.equals("NORMAL")) normales++;
             else altas++;
+
+            System.out.println("Temperatura almacenada.");
         }
+
+        validas = bajas + altas + normales;
 
         System.out.println("=== RESUMEN ===");
         System.out.println("Lecturas válidas: " + validas);

@@ -3,39 +3,64 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+
         //declaracion de variables
+        final double EXIT=-999;
         boolean alerta = false;
+        int bajas = 0;
+        int altas=0;
+        int normales=0;
+        int countAlerta=0;
+        int lecturasValidas=0;
 
-        while (true) {
+        while (true){
+            double temperature = 0;
             System.out.print("Temperatura (-999 para terminar): ");
-            double t = sc.nextDouble();
-            //Validacion de t == -999 entonces break
+            if(!sc.hasNextDouble()){
+                System.out.println("Entrada invalida");
+                return;
+            }
 
-            if (!U2Service.esRangoValido(t)) {
-                System.out.println("Lectura fuera de rango");
+            if (U2Service.esRangoValido(temperature)){
+                temperature = sc.nextDouble();
+                if (U2Service.esCritica(temperature)) {
+                    System.out.println("ALERTA CRÍTICA");
+                    alerta = true;
+                    countAlerta++;
+                    break;
+                }
+            }else {
                 continue;
             }
 
-           //Aumetar validas +1
-
-            if (U2Service.esCritica(t)) {
-                System.out.println("ALERTA CRÍTICA");
-                alerta = true;
+            //Validacion de t == -999 entonces break
+            if(temperature==EXIT){
                 break;
             }
 
-            String c = U2Service.clasificar(t);
-            if () {bajas++;}//Si c es igual a BAJA, entonces aumentar bajas +1
-            else if (c.equals("NORMAL")) normales++;
-            else altas++;
+
+            //Aumetar validas +1
+            if (U2Service.esRangoValido(temperature)){
+                lecturasValidas++;
+            }
+
+            String validate = U2Service.clasificar(temperature);
+            if(validate.equals("BAJA")){
+                bajas++;
+            }else if(validate.equals("NORMAL")){
+                normales++;
+            }else if(validate.equals("ALTA")){
+                altas++;
+            }
         }
 
         System.out.println("=== RESUMEN ===");
-        System.out.println("Lecturas válidas: " + validas);
+        System.out.println("Lecturas válidas: " + lecturasValidas);
         System.out.println("Bajas: " + bajas);
         System.out.println("Normales: " + normales);
         System.out.println("Altas: " + altas);
         //Notificar si hubo alerta critica
+        System.out.println("Alerta: "+countAlerta);
 
     }
 }

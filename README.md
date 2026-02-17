@@ -17,7 +17,7 @@ Requerimientos (NO usar arreglos):
 
 4) Usa métodos static (mínimo):
     - static boolean esRangoValido(double t)
-    - static boolean esCritica(double t)
+    - static boolean gt esCritica(double t)
     - static String clasificar(double t)  // "BAJA" (<10), "NORMAL"(10..35), "ALTA"(>35)
 
 5) Al finalizar imprime:

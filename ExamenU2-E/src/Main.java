@@ -1,41 +1,61 @@
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
         //declaracion de variables
-        boolean alerta = false;
+        boolean alertaCritica = false;
+        double temperatura = 0.0;
+        int lecturasValidas = 0, bajas = 0, normales = 0, altas = 0;
 
         while (true) {
-            System.out.print("Temperatura (-999 para terminar): ");
-            double t = sc.nextDouble();
-            //Validacion de t == -999 entonces break
+            System.out.println(" --- Monitoreo de temperatura --- ");
+            System.out.print("Ingrese la emperatura (-999 para terminar) : ");
+            if (sc.hasNextDouble()){
+                temperatura = sc.nextDouble();
+            } else {
+                System.out.println("Entrada inválida");
+                return;
+            }
 
-            if (!U2Service.esRangoValido(t)) {
+            //Validacion de temperatura == -999 entonces break
+            if (temperatura == -999){
+                System.out.println(" - Terminando la repeticion - ");
+                break;
+            }
+            if (!U2Service.esRangoValido(temperatura)) {
                 System.out.println("Lectura fuera de rango");
                 continue;
             }
+           //Aumentar validas +1
+            lecturasValidas += 1;
+            System.out.println("Temperatura validada");
 
-           //Aumetar validas +1
-
-            if (U2Service.esCritica(t)) {
+            if (!U2Service.esCritica(temperatura)) {
                 System.out.println("ALERTA CRÍTICA");
-                alerta = true;
+                alertaCritica = true;
                 break;
             }
 
-            String c = U2Service.clasificar(t);
-            if () {bajas++;}//Si c es igual a BAJA, entonces aumentar bajas +1
-            else if (c.equals("NORMAL")) normales++;
+            String clasificacion = U2Service.clasificar(temperatura);
+            //Si c es igual a BAJA, entonces aumentar bajas +1
+            if (clasificacion.equals("BAJA")) {
+                bajas++;
+            } else if (clasificacion.equals("NORMAL")){
+                normales++;
+            }
             else altas++;
         }
 
-        System.out.println("=== RESUMEN ===");
-        System.out.println("Lecturas válidas: " + validas);
-        System.out.println("Bajas: " + bajas);
-        System.out.println("Normales: " + normales);
-        System.out.println("Altas: " + altas);
-        //Notificar si hubo alerta critica
+        System.out.println(" === RESUMEN === ");
+        System.out.println(" - Lecturas válidas : " + lecturasValidas);
+        System.out.println(" - Bajas : " + bajas);
+        System.out.println(" - Normales: " + normales);
+        System.out.println(" - Altas: " + altas);
 
+        //Notificar si hubo alerta critica
+        if (alertaCritica){
+            System.out.println(" - Hubo alerta critica - ");
+        }
     }
 }

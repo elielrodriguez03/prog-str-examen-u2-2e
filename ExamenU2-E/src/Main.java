@@ -4,11 +4,22 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         //declaracion de variables
+        double bajas = 0;
+        double altas = 0;
+        double normales = 0;
+        double t = 0;
         boolean alerta = false;
+        double validas= 0;
+
 
         while (true) {
             System.out.print("Temperatura (-999 para terminar): ");
-            double t = sc.nextDouble();
+            t = sc.nextDouble(); 
+            }
+            
+            
+             
+
             //Validacion de t == -999 entonces break
 
             if (!U2Service.esRangoValido(t)) {
@@ -20,15 +31,14 @@ public class Main {
 
             if (U2Service.esCritica(t)) {
                 System.out.println("ALERTA CRÍTICA");
+                alerta = sc.nextBoolean();
                 alerta = true;
-                break;
             }
-
+           
             String c = U2Service.clasificar(t);
-            if () {bajas++;}//Si c es igual a BAJA, entonces aumentar bajas +1
+            if (c.equals(bajas) ) {bajas++;} //Si c es igual a BAJA, entonces aumentar bajas +1
             else if (c.equals("NORMAL")) normales++;
             else altas++;
-        }
 
         System.out.println("=== RESUMEN ===");
         System.out.println("Lecturas válidas: " + validas);
@@ -36,6 +46,7 @@ public class Main {
         System.out.println("Normales: " + normales);
         System.out.println("Altas: " + altas);
         //Notificar si hubo alerta critica
-
+        
+        }
     }
-}
+

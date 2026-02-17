@@ -1,14 +1,20 @@
 public class U2Service {
     public static boolean esRangoValido(double t) {
-        // TODO: -20..60
+      if(t <-20 && t >=60 ){
+       
+      }
         return false;
     }
     public static boolean esCritica(double t) {
-        // TODO: >=50
+        if(t > 50){
+            System.out.println("Alerta crítica");
+
+        }
         return false;
     }
     public static String clasificar(double t) {
-        // TODO: BAJA (<10), NORMAL (10..35), ALTA (>35)
+        if (t<10){
+        }
         return "";
     }
 }

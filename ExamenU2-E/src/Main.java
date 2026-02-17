@@ -12,7 +12,6 @@ public class Main {
 
         while (true) {
 
-            //System.out.print("Temperatura (-999 para terminar): ");
             double t = U2Service.validarDouble(sc,"Temperatura (-999 para terminar):");
 
             if (t == -999) break;

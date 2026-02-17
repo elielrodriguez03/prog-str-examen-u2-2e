@@ -7,13 +7,14 @@ public class U2Service {
         }
         return false;
     }
+
     public static boolean esCritica(double t) {
         if (t >= 50){
             return true;
         }
-        // TODO: >=50
         return false;
     }
+
     public static String clasificar(double t) {
         if (t < 10){
             return "BAJA";

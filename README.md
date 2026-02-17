@@ -42,3 +42,5 @@ Requerimientos (NO usar arreglos):
 - Se revisará el código directamente (métodos, validaciones, control de flujo, resultados).
 - 50 pts — Implementación de métodos solicitados (firmas correctas, static, retornos correctos).
 - 20 pts — Validaciones y control de flujo (if/else, break, continue, return) usados correctamente.
+
+

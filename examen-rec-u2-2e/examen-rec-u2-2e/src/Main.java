@@ -16,35 +16,34 @@ public class Main {
             if (folio.equalsIgnoreCase("FIN")) break;
 
             if (!RecoveryService.esFolioValido(folio)) {
-                System.out.println("Folio inválido");
+                System.out.println("Folio invalido");
                 continue;
             }
 
             System.out.print("Tipo (1=Soporte, 2=Cobranza, 3=Ventas): ");
             if (!sc.hasNextInt()) {
-                System.out.println("Tipo inválido");
+                System.out.println("Tipo invalido");
                 return;
             }
             int tipo = sc.nextInt();
 
             if (!RecoveryService.esTipoValido(tipo)) {
-                System.out.println("Tipo inválido");
+                System.out.println("Tipo invalido");
                 continue;
             }
 
             System.out.print("Minutos (1..180): ");
             if (!sc.hasNextInt()) {
-                System.out.println("Minutos inválidos");
+                System.out.println("Minutos invalidos");
                 return;
             }
             int minutos = sc.nextInt();
 
             if (!RecoveryService.esMinutoValido(minutos)) {
-                System.out.println("Minutos inválidos");
+                System.out.println("Minutos invalidos");
                 continue;
             }
 
-            // Ticket válido
             totalValidos++;
             sumaMinutos += minutos;
 

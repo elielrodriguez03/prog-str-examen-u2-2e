@@ -1,4 +1,4 @@
-# Examen de Recuperación — Unidad 2 (Java, sin arreglos)
+# Examen de Recuperación — Unidad 2 
 
 ## Objetivo
 
@@ -33,12 +33,6 @@ Evaluar estructuras de control (if/else, while), validación de entradas con Sca
 * src/Main.java
 * src/RecoveryService.java
 
-## Compilar y ejecutar
-
-1. Compilar:
-   javac -d out src/\*.java
-2. Ejecutar programa:
-   java -cp out Main
 
 ## Problema
 
